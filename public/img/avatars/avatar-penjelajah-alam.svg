@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#a7f3d0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#bg1)"/>
+  <!-- pohon pinus latar -->
+  <path d="M28 178 l12-40 12 40z" fill="#065f46" opacity=".35"/>
+  <path d="M40 178 l14-52 14 52z" fill="#047857" opacity=".45"/>
+  <path d="M144 178 l13-46 13 46z" fill="#065f46" opacity=".4"/>
+  <!-- wajah -->
+  <ellipse cx="100" cy="112" rx="44" ry="48" fill="#fcd7b0"/>
+  <!-- telinga -->
+  <circle cx="56" cy="112" r="9" fill="#f5c99b"/><circle cx="144" cy="112" r="9" fill="#f5c99b"/>
+  <!-- topi jungle -->
+  <path d="M48 84 q52-52 104 0 l4 8 q-56-24-112 0z" fill="#065f46"/>
+  <rect x="44" y="82" width="112" height="12" rx="6" fill="#047857"/>
+  <circle cx="100" cy="62" r="7" fill="#fbbf24"/>
+  <!-- mata -->
+  <circle cx="84" cy="108" r="6" fill="#1f2937"/><circle cx="116" cy="108" r="6" fill="#1f2937"/>
+  <circle cx="86" cy="106" r="2" fill="#fff"/><circle cx="118" cy="106" r="2" fill="#fff"/>
+  <!-- senyum -->
+  <path d="M86 130 q14 12 28 0" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- kumis? tidak. pipi -->
+  <circle cx="72" cy="122" r="6" fill="#f9a8d4" opacity=".5"/>
+  <circle cx="128" cy="122" r="6" fill="#f9a8d4" opacity=".5"/>
+  <!-- kerah kemeia hijau -->
+  <path d="M62 172 q38-18 76 0 l6 28 -88 0z" fill="#059669"/>
+  <path d="M88 172 l12 14 12-14" fill="#ecfdf5"/>
+</svg>

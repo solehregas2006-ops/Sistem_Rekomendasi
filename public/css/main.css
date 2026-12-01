@@ -1,0 +1,35 @@
+/* Jelajah Jatim — Custom CSS (Tailwind CDN sudah di-load di base.html) */
+
+/* Line clamp utility */
+.line-clamp-1 { display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden; }
+.line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Rating stars interactive */
+.star-rating input[type="radio"] { display:none; }
+.star-rating label { cursor:pointer; font-size:1.75rem; color:#d1d5db; transition:color 0.15s; }
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label { color:#f59e0b; }
+
+/* Badge method */
+.badge-hybrid  { background:#059669; color:white; }
+.badge-cbf     { background:#2563eb; color:white; }
+.badge-cf      { background:#7c3aed; color:white; }
+.badge-popular { background:#6b7280; color:white; }
+
+/* Peta Leaflet dalam card */
+.leaflet-container { z-index:0; }
+
+/* Smooth scroll */
+html { scroll-behavior:smooth; }
+
+/* Skeleton loader */
+.skeleton { animation:pulse 1.5s cubic-bezier(0.4,0,0.6,1) infinite; background:#e5e7eb; border-radius:4px; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+/* Focus outline emerald */
+*:focus-visible { outline:2px solid #059669; outline-offset:2px; }
+
+/* Null/rating belum tersedia */
+.rating-unavailable { font-style:italic; color:#9ca3af; font-size:0.75rem; }

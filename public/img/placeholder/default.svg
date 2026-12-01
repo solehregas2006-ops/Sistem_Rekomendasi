@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Foto wisata belum tersedia</title>
+  <desc id="desc">Ilustrasi lanskap perbukitan hijau dan matahari</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dff5e9"/><stop offset="1" stop-color="#f6fbf7"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#65b889"/><stop offset="1" stop-color="#23855b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <circle cx="910" cy="165" r="72" fill="#f5c96b" opacity=".9"/>
+  <path d="M0 450 260 205l208 245 174-174 310 310H0Z" fill="#b7dfc5"/>
+  <path d="m310 700 360-370 530 370Z" fill="url(#hill)"/>
+  <path d="M0 505q190-115 390 10t405 0q205-118 405-12v197H0Z" fill="#4b9d70"/>
+  <path d="M0 590q220-94 440 0t440 0q160-68 320-5v115H0Z" fill="#287b55"/>
+  <g fill="#fff" opacity=".86" font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="600" y="570" font-size="31" font-weight="700">Foto wisata belum tersedia</text>
+    <text x="600" y="610" font-size="20">Jelajah Jawa Timur</text>
+  </g>
+</svg>

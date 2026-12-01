@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg5" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#bfdbfe"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#bg5)"/>
+  <!-- buku & atom latar -->
+  <g transform="translate(24,150) scale(.9)">
+    <path d="M0 12 q14-8 26 0 v30 q-12-8-26 0z" fill="#1d4ed8"/>
+    <path d="M52 12 q-14-8-26 0 v30 q12-8 26 0z" fill="#1e40af"/>
+  </g>
+  <g transform="translate(150,148)">
+    <circle cx="14" cy="14" r="4" fill="#1d4ed8"/>
+    <ellipse cx="14" cy="14" rx="16" ry="6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    <ellipse cx="14" cy="14" rx="16" ry="6" fill="none" stroke="#2563eb" stroke-width="2.5" transform="rotate(60 14 14)"/>
+    <ellipse cx="14" cy="14" rx="16" ry="6" fill="none" stroke="#2563eb" stroke-width="2.5" transform="rotate(120 14 14)"/>
+  </g>
+  <!-- wajah -->
+  <ellipse cx="100" cy="112" rx="44" ry="48" fill="#fcd7b0"/>
+  <circle cx="56" cy="112" r="9" fill="#f5c99b"/><circle cx="144" cy="112" r="9" fill="#f5c99b"/>
+  <!-- kacamata bulat -->
+  <g stroke="#1e3a8a" stroke-width="4" fill="rgba(255,255,255,.55)">
+    <circle cx="84" cy="106" r="12"/><circle cx="116" cy="106" r="12"/>
+    <path d="M96 106 h8" fill="none"/>
+  </g>
+  <circle cx="84" cy="106" r="4" fill="#1f2937"/><circle cx="116" cy="106" r="4" fill="#1f2937"/>
+  <!-- senyum cerdas -->
+  <path d="M86 130 q14 12 28 0" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- toga biru -->
+  <path d="M62 172 q38-16 76 0 l6 28 -88 0z" fill="#1e40af"/>
+  <path d="M62 172 l20 28 M138 172 l-20 28" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M92 178 l8 10 8-10" fill="#dbeafe"/>
+</svg>

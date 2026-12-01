@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg3" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#cbd5e1"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#bg3)"/>
+  <!-- puncak gunung + salju -->
+  <path d="M10 180 L60 90 L110 180z" fill="#64748b"/>
+  <path d="M48 114 L60 90 L72 114 l-6-4 -6 8 -6-10z" fill="#f8fafc"/>
+  <path d="M90 180 L150 70 L195 180z" fill="#475569"/>
+  <path d="M137 96 L150 70 L163 96 l-6-2 -7 10 -7-12z" fill="#f8fafc"/>
+  <!-- wajah -->
+  <ellipse cx="100" cy="112" rx="44" ry="48" fill="#fcd7b0"/>
+  <circle cx="56" cy="112" r="9" fill="#f5c99b"/><circle cx="144" cy="112" r="9" fill="#f5c99b"/>
+  <!-- headlamp -->
+  <rect x="62" y="78" width="76" height="10" rx="5" fill="#334155"/>
+  <circle cx="100" cy="83" r="12" fill="#facc15"/>
+  <circle cx="100" cy="83" r="6" fill="#fde68a"/>
+  <!-- mata -->
+  <circle cx="84" cy="108" r="6" fill="#1f2937"/><circle cx="116" cy="108" r="6" fill="#1f2937"/>
+  <circle cx="86" cy="106" r="2" fill="#fff"/><circle cx="118" cy="106" r="2" fill="#fff"/>
+  <!-- senyum bersemangat -->
+  <path d="M84 130 q16 14 32 0" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- jaket -->
+  <path d="M62 172 q38-18 76 0 l6 28 -88 0z" fill="#f97316"/>
+  <path d="M100 172 v28" stroke="#fdba74" stroke-width="3"/>
+  <!-- ransel terlihat sedikit -->
+  <rect x="146" y="150" width="22" height="30" rx="8" fill="#7c2d12" opacity=".9"/>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg2" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#7dd3fc"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#bg2)"/>
+  <!-- matahari -->
+  <circle cx="160" cy="36" r="16" fill="#fde047"/>
+  <!-- ombak bawah -->
+  <path d="M0 176 q25-16 50 0 t50 0 t50 0 t50 0 v24 H0z" fill="#0284c7" opacity=".8"/>
+  <path d="M0 188 q25-10 50 0 t50 0 t50 0 t50 0 v12 H0z" fill="#0369a1"/>
+  <!-- wajah -->
+  <ellipse cx="100" cy="112" rx="44" ry="48" fill="#fcd7b0"/>
+  <circle cx="56" cy="112" r="9" fill="#f5c99b"/><circle cx="144" cy="112" r="9" fill="#f5c99b"/>
+  <!-- topi pantai lebar -->
+  <ellipse cx="100" cy="80" rx="62" ry="16" fill="#fbbf24"/>
+  <path d="M64 80 q36-54 72 0 q-36 12-72 0z" fill="#f59e0b"/>
+  <path d="M64 80 q36-54 72 0" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <!-- kacamata hitam -->
+  <g>
+    <rect x="70" y="100" width="26" height="16" rx="8" fill="#1e293b"/>
+    <rect x="104" y="100" width="26" height="16" rx="8" fill="#1e293b"/>
+    <path d="M96 106 h8" stroke="#1e293b" stroke-width="4"/>
+    <path d="M74 104 l-10-4 M128 104 l10-4" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M76 104 l18 8 M126 104 l-18 8" stroke="#38bdf8" stroke-width="3" opacity=".7"/>
+  </g>
+  <!-- senyum -->
+  <path d="M86 132 q14 12 28 0" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- kaos biru -->
+  <path d="M62 172 q38-18 76 0 l6 28 -88 0z" fill="#0ea5e9"/>
+  <path d="M100 176 v24" stroke="#e0f2fe" stroke-width="3"/>
+</svg>
