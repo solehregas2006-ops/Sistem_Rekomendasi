@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Katalog Wisata – Jelajah Jatim{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+
+  {% if kategori %}
+  <div class="mb-5">
+    <a href="{{ url_for('catalog.index') }}" data-back-fallback="{{ url_for('catalog.index') }}"
+       class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-800 shadow-sm hover:bg-emerald-50 hover:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      <span aria-hidden="true">←</span> Kembali
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-800">Katalog Wisata Jawa Timur</h1>
+    <p class="text-gray-500 mt-1 text-sm">
+      Temukan destinasi wisata terbaik di seluruh Jawa Timur
+    </p>
+  </div>
+
+  <!-- Filter Form -->
+  <form method="GET" action="{{ url_for('catalog.index') }}" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- Search -->
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Cari Destinasi</label>
+        <input
+          type="text"
+          name="q"
+          value="{{ q }}"
+          placeholder="Nama, daerah, atau kategori..."
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+      </div>
+
+      <!-- Kategori -->
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Kategori</label>
+        <select name="kategori"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="">Semua Kategori</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if kategori == cat.slug %}selected{% endif %}>
+              {{ cat.nama }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Kabupaten -->
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Kabupaten/Kota</label>
+        <select name="kabupaten"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="">Semua Daerah</option>
+          {% for kab in all_kab %}
+            <option value="{{ kab }}" {% if kabupaten == kab %}selected{% endif %}>{{ kab }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Sort -->
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Urutkan</label>
+        <select name="sort"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Populer</option>
+          <option value="nama" {% if sort == 'nama' %}selected{% endif %}>Nama A–Z</option>
+          <option value="rating" {% if sort == 'rating' %}selected{% endif %}>Rating Tertinggi</option>
+          <option value="terbaru" {% if sort == 'terbaru' %}selected{% endif %}>Terbaru</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Rating minimum</label>
+        <select name="rating_min" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="">Semua rating</option>
+          {% for value in (3, 4, 4.5) %}
+            <option value="{{ value }}" {% if rating_min == value %}selected{% endif %}>{{ value }} ke atas</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% if has_price_data %}
+      <div>
+        <label class="block text-xs font-medium text-gray-600 mb-1">Harga maksimum (Rp)</label>
+        <input type="number" name="harga_maks" min="0" value="{{ harga_maks if harga_maks is not none else '' }}" placeholder="Contoh: 50000"
+          class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="mt-4 flex items-center gap-3">
+      <button type="submit"
+        class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-2 rounded-lg transition">
+        Cari
+      </button>
+      <a href="{{ url_for('catalog.index') }}"
+        class="text-sm text-gray-500 hover:text-gray-700 underline underline-offset-2">
+        Reset filter
+      </a>
+    </div>
+  </form>
+
+  <!-- Jumlah hasil -->
+  <p class="text-sm text-gray-500 mb-4">
+    {% if pagination %}
+      Menampilkan <strong>{{ destinations | length }}</strong> dari <strong>{{ pagination.total }}</strong> destinasi
+    {% endif %}
+  </p>
+
+  <!-- Grid Kartu Wisata -->
+  {% if destinations %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      {% for d in destinations %}
+        <div class="bg-white rounded-2xl shadow hover:shadow-md transition overflow-hidden group">
+
+          <!-- Foto -->
+          <a href="{{ url_for('catalog.detail', dest_id=d.id) }}">
+            <div class="relative h-48 bg-gray-100 overflow-hidden">
+              <img src="{{ d.foto }}" alt="{{ d.nama_wisata }}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy"
+                onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'" />
+              <!-- Badge kategori -->
+              {% if d.kategori %}
+                <span class="absolute top-2 left-2 bg-emerald-600 text-white text-xs font-medium px-2.5 py-1 rounded-full">
+                  {{ d.kategori.nama if d.kategori.nama is defined else d.kategori }}
+                </span>
+              {% endif %}
+            </div>
+          </a>
+
+          <!-- Konten kartu -->
+          <div class="p-4">
+            <a href="{{ url_for('catalog.detail', dest_id=d.id) }}">
+              <h3 class="font-semibold text-gray-800 text-base leading-snug hover:text-emerald-700 transition line-clamp-2">
+                {{ d.nama_wisata }}
+              </h3>
+            </a>
+            <p class="text-xs text-gray-400 mt-1 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              {{ d.kabupaten_kota }}
+              {% if d.gmaps_url %}
+                <a href="{{ d.gmaps_url }}" target="_blank" rel="noopener noreferrer"
+                   class="ml-1 inline-flex items-center gap-0.5 text-emerald-600 hover:text-emerald-700 font-medium"
+                   title="Buka {{ d.nama_wisata }} di Google Maps" aria-label="Buka {{ d.nama_wisata }} di Google Maps">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                  </svg>
+                  Peta
+                </a>
+              {% endif %}
+            </p>
+
+            <div class="mt-3 flex items-center justify-between">
+              <!-- Rating -->
+              <span class="text-sm font-medium text-gray-700">
+                {% if d.rating %}
+                  ⭐ {{ "%.1f"|format(d.rating) }}
+                {% else %}
+                  <span class="text-gray-400 text-xs">Belum tersedia</span>
+                {% endif %}
+              </span>
+
+              <!-- Tombol Favorit (hanya jika login) -->
+              {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('user.toggle_favorit', dest_id=d.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit"
+                    class="p-1.5 rounded-full transition {% if d.id in fav_ids %}text-red-500 hover:text-red-600{% else %}text-gray-300 hover:text-red-400{% endif %}"
+                    title="{% if d.id in fav_ids %}Hapus dari favorit{% else %}Tambah ke favorit{% endif %}">
+                    <svg class="w-5 h-5" fill="{% if d.id in fav_ids %}currentColor{% else %}none{% endif %}"
+                      stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if pagination and (pagination.has_prev or pagination.has_next) %}
+      <div class="flex items-center justify-center gap-2">
+        {% if pagination.has_prev %}
+          <a href="{{ url_for('catalog.index', page=pagination.prev_num, q=q, kategori=kategori, kabupaten=kabupaten, sort=sort, rating_min=rating_min, harga_maks=harga_maks) }}"
+            class="px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition">
+            ← Sebelumnya
+          </a>
+        {% endif %}
+
+        {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+          {% if p %}
+            <a href="{{ url_for('catalog.index', page=p, q=q, kategori=kategori, kabupaten=kabupaten, sort=sort, rating_min=rating_min, harga_maks=harga_maks) }}"
+              class="px-3 py-2 rounded-lg text-sm transition
+                {% if p == pagination.page %}bg-emerald-600 text-white{% else %}border border-gray-300 text-gray-600 hover:bg-gray-50{% endif %}">
+              {{ p }}
+            </a>
+          {% else %}
+            <span class="px-2 text-gray-400">…</span>
+          {% endif %}
+        {% endfor %}
+
+        {% if pagination.has_next %}
+          <a href="{{ url_for('catalog.index', page=pagination.next_num, q=q, kategori=kategori, kabupaten=kabupaten, sort=sort, rating_min=rating_min, harga_maks=harga_maks) }}"
+            class="px-4 py-2 rounded-lg border border-gray-300 text-sm text-gray-600 hover:bg-gray-50 transition">
+            Berikutnya →
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  {% else %}
+    <!-- Empty state -->
+    <div class="text-center py-16 text-gray-400">
+      <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+          d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <p class="text-lg font-medium">Tidak ada destinasi ditemukan</p>
+      <p class="text-sm mt-1">Coba ubah filter pencarian Anda</p>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

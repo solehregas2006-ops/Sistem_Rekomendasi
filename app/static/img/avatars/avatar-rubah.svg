@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Avatar kartun wisata">
+ <circle cx="50" cy="50" r="48" fill="#ffedd5"/><path d="M18 100q3-28 32-28t32 28" fill="#ea580c"/><path d="M28 34 24 7l22 21M72 34 76 7 54 28" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><path d="m30 18 9 10-10-2m41-8-9 10 10-2" fill="#fff7ed"/>
+ <ellipse cx="50" cy="48" rx="25" ry="28" fill="#f5c9a5" stroke="#854d0e" stroke-width="2"/>
+ <circle cx="40" cy="43" r="2.5"/><circle cx="60" cy="43" r="2.5"/><path d="<path d="M42 54q8 7 16 0"/>" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+ <circle cx="31" cy="54" r="4" fill="#fb7185" opacity=".35"/><circle cx="69" cy="54" r="4" fill="#fb7185" opacity=".35"/>
+ <path d="M31 83q19 10 38 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+ </svg>

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<!-- ═══ HERO ═══ -->
+<section class="relative bg-emerald-800 text-white overflow-hidden" style="min-height:520px">
+  <div class="absolute inset-0 bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-700 opacity-95"></div>
+  <!-- Pola dekoratif -->
+  <div class="absolute inset-0 opacity-10"
+       style="background-image:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')">
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 py-24 flex flex-col items-center text-center">
+    <span class="bg-emerald-600 bg-opacity-80 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+      {{ total_dest }} Destinasi Wisata
+    </span>
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">
+      Jelajahi Keindahan<br>
+      <span class="text-emerald-300">Jawa Timur</span>
+    </h1>
+    <p class="text-lg text-emerald-100 max-w-xl mb-8">
+      Temukan destinasi wisata terbaik di Jawa Timur dengan rekomendasi personal
+      berbasis AI — dari pantai eksotis hingga candi bersejarah.
+    </p>
+
+    <!-- Search bar -->
+    <form action="{{ url_for('catalog.index') }}" method="get"
+          class="flex w-full max-w-xl bg-white rounded-full overflow-hidden shadow-xl">
+      <input type="text" name="q" placeholder="Cari destinasi wisata..."
+             class="flex-1 px-6 py-4 text-gray-800 text-sm focus:outline-none" autocomplete="off"/>
+      <button type="submit"
+              class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-4 font-semibold text-sm transition">
+        Cari
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ STATISTIK ═══ -->
+<section class="bg-white shadow-sm -mt-1">
+  <div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-3 gap-4 text-center">
+    <div>
+      <div class="text-3xl font-extrabold text-emerald-700">{{ total_dest }}</div>
+      <div class="text-xs text-gray-500 mt-1">Destinasi Wisata</div>
+    </div>
+    <div>
+      <div class="text-3xl font-extrabold text-emerald-700">{{ total_kab }}</div>
+      <div class="text-xs text-gray-500 mt-1">Kabupaten/Kota</div>
+    </div>
+    <div>
+      <div class="text-3xl font-extrabold text-emerald-700">{{ total_cat }}</div>
+      <div class="text-xs text-gray-500 mt-1">Kategori</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ KATEGORI ═══ -->
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Kategori Wisata</h2>
+  <div class="grid grid-cols-3 md:grid-cols-6 gap-4">
+    {% set icons = {'alam':'🏔️','pantai':'🌊','sejarah':'🏛️','rekreasi':'🎡','religi':'🕌','budaya':'🎨','wisata-edukasi':'📚','agrowisata':'🌱','wisata-petualangan':'🧭'} %}
+    {% for cat in categories %}
+    <a href="{{ url_for('catalog.index', kategori=cat.slug) }}"
+       class="flex flex-col items-center bg-white rounded-2xl p-4 shadow hover:shadow-md hover:-translate-y-1 transition text-center group">
+      <span class="text-3xl mb-2">{{ icons.get(cat.slug, '📍') }}</span>
+      <span class="text-sm font-semibold text-gray-700 group-hover:text-emerald-700">{{ cat.nama }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ═══ DESTINASI POPULER ═══ -->
+<section class="bg-gray-50 py-12">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-baseline mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Destinasi Populer</h2>
+      <a href="{{ url_for('catalog.index', sort='popular') }}" class="text-sm text-emerald-600 hover:underline">Lihat semua →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for d in popular %}
+      {{ dest_card(d) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REKOMENDASI PERSONAL ═══ -->
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <div class="flex justify-between items-baseline mb-2">
+    <h2 class="text-2xl font-bold text-gray-800">
+      {% if current_user.is_authenticated %}Rekomendasi untuk Anda{% else %}Rekomendasi Wisata{% endif %}
+    </h2>
+    <a href="{{ url_for('rekomendasi.index') }}" class="text-sm text-emerald-600 hover:underline">Lihat semua →</a>
+  </div>
+
+  {% if cf_note %}
+  <p class="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-3 py-2 mb-4">
+    ℹ️ {{ cf_note }}
+  </p>
+  {% endif %}
+
+  {% if not current_user.is_authenticated %}
+  <p class="text-sm text-gray-500 mb-4">
+    <a href="{{ url_for('auth.login') }}" class="text-emerald-600 font-semibold hover:underline">Login</a>
+    untuk mendapatkan rekomendasi personal berdasarkan riwayat Anda.
+  </p>
+  {% endif %}
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for r in recs %}
+    {{ dest_card(r.dest, reason=r.reason, method=r.method) }}
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}
+
+{% macro dest_card(d, reason=None, method=None) %}
+<article class="bg-white rounded-2xl shadow hover:shadow-lg overflow-hidden transition group">
+  <a href="{{ url_for('catalog.detail', dest_id=d.id) }}" class="block">
+    <div class="relative h-44 bg-emerald-100 overflow-hidden">
+      <img src="{{ d.foto }}" alt="{{ d.nama_wisata }}"
+           class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+           onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'">
+      <!-- Kategori badge -->
+      <span class="absolute top-2 left-2 bg-emerald-700 text-white text-xs font-semibold px-2 py-0.5 rounded-full capitalize">
+        {{ d.kategori_slug }}
+      </span>
+      {% if not d.is_rating_verified %}
+      <span class="absolute top-2 right-2 bg-gray-500 text-white text-xs px-1.5 py-0.5 rounded">estimasi</span>
+      {% endif %}
+    </div>
+  </a>
+  <div class="p-4">
+    <a href="{{ url_for('catalog.detail', dest_id=d.id) }}">
+      <h3 class="font-semibold text-gray-800 leading-tight hover:text-emerald-700 line-clamp-2">
+        {{ d.nama_wisata }}
+      </h3>
+    </a>
+    <p class="text-xs text-gray-500 mt-1">{{ d.kabupaten_kota }}</p>
+
+    <div class="flex items-center justify-between mt-2">
+      <div class="flex items-center space-x-1 text-sm">
+        {% if d.rating_display %}
+        <span class="text-yellow-400">★</span>
+        <span class="font-semibold text-gray-700">{{ "%.1f"|format(d.rating_display) }}</span>
+        {% if d.jumlah_ulasan %}
+        <span class="text-gray-400 text-xs">({{ "{:,}".format(d.jumlah_ulasan) }})</span>
+        {% endif %}
+        {% else %}
+        <span class="text-gray-400 text-xs italic">Rating belum tersedia</span>
+        {% endif %}
+      </div>
+      {% if d.access_score %}
+      <span class="text-xs text-emerald-700 font-medium">{{ d.access_label }}</span>
+      {% endif %}
+    </div>
+
+    {% if reason %}
+    <p class="text-xs text-emerald-600 mt-2 italic line-clamp-1">{{ reason }}</p>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

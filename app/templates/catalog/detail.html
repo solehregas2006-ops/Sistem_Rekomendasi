@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dest.nama_wisata }} – Jelajah Jatim{% endblock %}
+
+{% block head_extra %}
+  <!-- Leaflet CSS -->
+  {% if dest.latitude and dest.longitude %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+  <!-- Tombol Kembali -->
+  <a href="{{ url_for('catalog.index') }}" data-back-fallback="{{ url_for('catalog.index') }}"
+     class="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-800 shadow-sm hover:bg-emerald-50 hover:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition mb-4"
+     aria-label="Kembali ke halaman sebelumnya">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+    </svg>
+    Kembali
+  </a>
+
+  <!-- Foto Besar -->
+  <div class="rounded-2xl overflow-hidden h-80 bg-gray-200 mb-6">
+    <img src="{{ dest.foto }}" alt="{{ dest.nama_wisata }}" class="w-full h-full object-cover"
+         onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'" />
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+    <!-- Konten Utama (2/3) -->
+    <div class="lg:col-span-2">
+
+      <!-- Judul + badge -->
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800">{{ dest.nama_wisata }}</h1>
+          <div class="flex flex-wrap gap-2 mt-2">
+            {% if dest.kategori %}
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-medium px-3 py-1 rounded-full">
+                {{ dest.kategori.nama if dest.kategori.nama is defined else dest.kategori }}
+              </span>
+            {% endif %}
+            {% if dest.access_label %}
+              <span class="bg-blue-100 text-blue-700 text-xs font-medium px-3 py-1 rounded-full">
+                {{ dest.access_label }}
+              </span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Tombol Favorit -->
+        {% if current_user.is_authenticated %}
+          <form method="POST" action="{{ url_for('user.toggle_favorit', dest_id=dest.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit"
+              class="flex items-center gap-2 px-4 py-2 rounded-xl border transition text-sm font-medium
+                {% if is_fav %}border-red-300 text-red-600 bg-red-50 hover:bg-red-100
+                {% else %}border-gray-300 text-gray-600 hover:bg-gray-50{% endif %}">
+              <svg class="w-5 h-5" fill="{% if is_fav %}currentColor{% else %}none{% endif %}"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+              {% if is_fav %}Favorit{% else %}Tambah Favorit{% endif %}
+            </button>
+          </form>
+        {% endif %}
+      </div>
+
+      <!-- Deskripsi -->
+      {% if dest.deskripsi %}
+        <p class="text-gray-600 leading-relaxed mb-6">{{ dest.deskripsi }}</p>
+      {% endif %}
+
+      <!-- Grid Info -->
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 mb-1">Harga Tiket</p>
+          <p class="text-sm font-medium text-gray-700">
+            {{ dest.harga_tiket if dest.harga_tiket else "Informasi tidak tersedia" }}
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 mb-1">Jam Operasional</p>
+          <p class="text-sm font-medium text-gray-700">
+            {{ dest.jam_operasional if dest.jam_operasional else "Informasi tidak tersedia" }}
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 mb-1">Waktu Terbaik</p>
+          <p class="text-sm font-medium text-gray-700">
+            {{ dest.waktu_terbaik if dest.waktu_terbaik else "Informasi tidak tersedia" }}
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <p class="text-xs text-gray-400 mb-1">Durasi Kunjungan</p>
+          <p class="text-sm font-medium text-gray-700">
+            {{ dest.durasi_kunjungan if dest.durasi_kunjungan else "Informasi tidak tersedia" }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Fasilitas -->
+      {% if dest.fasilitas_list %}
+        <div class="mb-6">
+          <h3 class="text-sm font-semibold text-gray-700 mb-2">Fasilitas</h3>
+          <div class="flex flex-wrap gap-2">
+            {% for f in dest.fasilitas_list %}
+              <span class="bg-white border border-gray-200 text-gray-600 text-xs px-3 py-1 rounded-full">
+                {{ f.strip() }}
+              </span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Rating & Ulasan -->
+      <div class="mb-6">
+        <h3 class="text-sm font-semibold text-gray-700 mb-2">Rating</h3>
+        {% if dest.rating %}
+          <div class="flex items-center gap-3">
+            <span class="text-4xl font-bold text-emerald-600">{{ "%.1f"|format(dest.rating) }}</span>
+            <div>
+              <div class="flex text-yellow-400 text-lg">
+                {% for i in range(1, 6) %}
+                  {% if i <= dest.rating|round %}★{% else %}☆{% endif %}
+                {% endfor %}
+              </div>
+              <p class="text-xs text-gray-400">
+                {{ dest.jumlah_ulasan if dest.jumlah_ulasan else 0 }} ulasan
+                {% if not is_rating_verified %}
+                  <span class="ml-1 bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full text-xs">estimasi</span>
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        {% else %}
+          <p class="text-sm text-gray-400">Rating belum terverifikasi</p>
+        {% endif %}
+      </div>
+
+      <!-- Form Beri Rating (login required) -->
+      {% if current_user.is_authenticated %}
+        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-5 mb-6">
+          <h3 class="font-semibold text-gray-800 mb-3">
+            {% if user_rating %}Ubah Rating Anda{% else %}Beri Rating{% endif %}
+          </h3>
+          <form method="POST" action="{{ url_for('user.beri_rating', dest_id=dest.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+            <!-- Bintang interaktif -->
+            <div class="flex gap-1 mb-3" x-data="{ rating: {{ user_rating.rating if user_rating else 0 }} }">
+              {% for i in range(1, 6) %}
+                <button type="button"
+                  @click="rating = {{ i }}"
+                  :class="rating >= {{ i }} ? 'text-yellow-400' : 'text-gray-300'"
+                  class="text-3xl transition hover:text-yellow-300 focus:outline-none">
+                  ★
+                </button>
+              {% endfor %}
+              <input type="hidden" name="rating" x-bind:value="rating" required />
+            </div>
+
+            <textarea
+              name="komentar"
+              rows="3"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+              placeholder="Bagikan pengalaman Anda (opsional)..."
+            >{{ user_rating.komentar if user_rating else '' }}</textarea>
+
+            <button type="submit"
+              class="mt-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-5 py-2 rounded-lg transition">
+              {% if user_rating %}Perbarui Rating{% else %}Kirim Rating{% endif %}
+            </button>
+          </form>
+        </div>
+      {% else %}
+        <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 mb-6 text-sm text-gray-500 text-center">
+          <a href="{{ url_for('auth.login') }}" class="text-emerald-600 font-medium hover:underline">Masuk</a>
+          untuk memberikan rating dan ulasan.
+        </div>
+      {% endif %}
+
+      <!-- Daftar Ulasan -->
+      {% if reviews %}
+        <div class="mb-6">
+          <h3 class="font-semibold text-gray-800 mb-4">Ulasan Pengunjung</h3>
+          <div class="space-y-4">
+            {% for r in reviews %}
+              <div class="bg-white border border-gray-100 rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-medium text-sm text-gray-700">{{ r.user.nama_lengkap if r.user else 'Pengguna' }}</span>
+                  <div class="flex text-yellow-400 text-sm">
+                    {% for i in range(1, 6) %}
+                      {% if i <= r.rating %}★{% else %}☆{% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+                {% if r.komentar %}
+                  <p class="text-sm text-gray-600">{{ r.komentar }}</p>
+                {% endif %}
+                <p class="text-xs text-gray-400 mt-1">
+                  {{ r.created_at.strftime('%d %B %Y') if r.created_at else '' }}
+                </p>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+    </div>
+
+    <!-- Sidebar (1/3) -->
+    <div class="space-y-5">
+
+      <!-- Lokasi -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+        <h3 class="font-semibold text-gray-700 mb-2 text-sm">Lokasi</h3>
+        <p class="text-sm text-gray-600 mb-1">{{ dest.alamat if dest.alamat else 'Alamat tidak tersedia' }}</p>
+        <p class="text-xs text-gray-400">{{ dest.kabupaten_kota }}</p>
+
+        {% if dest.gmaps_url %}
+          <a href="{{ dest.gmaps_url }}" target="_blank" rel="noopener noreferrer"
+             class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+             aria-label="Buka lokasi {{ dest.nama_wisata }} di Google Maps">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+            </svg>
+            Buka di Google Maps
+          </a>
+          <p class="text-[11px] text-gray-400 mt-1.5">
+            {% if dest.latitude and dest.longitude %}Berbasis koordinat destinasi{% else %}Berbasis nama &amp; alamat (koordinat belum terverifikasi){% endif %}
+          </p>
+        {% else %}
+          <p class="mt-3 text-xs italic text-gray-400 bg-gray-50 border border-gray-100 rounded-lg px-3 py-2">
+            Data lokasi belum tersedia untuk destinasi ini.
+          </p>
+        {% endif %}
+
+        {% if dest.latitude and dest.longitude %}
+          <div id="map" class="mt-3 rounded-xl overflow-hidden z-0" style="height: 200px;"></div>
+        {% endif %}
+      </div>
+
+      <!-- Website Resmi -->
+      {% if dest.website_resmi %}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+          <h3 class="font-semibold text-gray-700 mb-2 text-sm">Website Resmi</h3>
+          <a href="{{ dest.website_resmi }}" target="_blank" rel="noopener noreferrer"
+            class="text-emerald-600 hover:text-emerald-700 text-sm break-all underline underline-offset-2">
+            {{ dest.website_resmi }}
+          </a>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- Destinasi Serupa -->
+  {% if similar %}
+    <div class="mt-10">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">Destinasi Serupa</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for s in similar %}
+          {% set similar_dest = s.dest %}
+          <a href="{{ url_for('catalog.detail', dest_id=similar_dest.id) }}"
+            class="bg-white rounded-2xl shadow hover:shadow-md transition overflow-hidden group">
+            <div class="h-36 bg-gray-100 overflow-hidden">
+              <img src="{{ similar_dest.foto }}" alt="{{ similar_dest.nama_wisata }}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy"
+                onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'" />
+            </div>
+            <div class="p-3">
+              <h4 class="font-medium text-sm text-gray-800 line-clamp-1">{{ similar_dest.nama_wisata }}</h4>
+              <p class="text-xs text-gray-400 mt-0.5">{{ similar_dest.kabupaten_kota }}</p>
+              <p class="text-xs mt-1">
+                {% if similar_dest.rating %}
+                  ⭐ {{ "%.1f"|format(similar_dest.rating) }}
+                {% else %}
+                  <span class="text-gray-300">Belum tersedia</span>
+                {% endif %}
+              </p>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if dest.latitude and dest.longitude %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map').setView([{{ dest.latitude }}, {{ dest.longitude }}], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+    L.marker([{{ dest.latitude }}, {{ dest.longitude }}])
+      .addTo(map)
+      .bindPopup('<strong>{{ dest.nama_wisata }}</strong><br>{{ dest.kabupaten_kota }}')
+      .openPopup();
+  </script>
+{% endif %}
+{% endblock %}

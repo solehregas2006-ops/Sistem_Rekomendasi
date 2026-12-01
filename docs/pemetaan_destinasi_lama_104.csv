@@ -1,0 +1,105 @@
+﻿id_lama,nama_lama,wilayah_lama,nama_baru_kandidat_atau_pasangan,wilayah_baru,status_pencocokan,rekomendasi_tindakan
+1,Makam Syaikhona Kholil,Kab. Bangkalan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+2,Mercusuar Sembilangan,Kab. Bangkalan,Mercusuar Bangkalan,Kab. Bangkalan,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama baru mempertahankan landmark Sembilangan; pastikan identitas resmi saat import.
+3,Kawah Ijen,Kab. Banyuwangi,Kawah Ijen,Kab. Banyuwangi & Bondowoso,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain. Wilayah berubah/meluas; tinjau nilai wilayah sebelum update.
+4,Pantai Pulau Merah,Kab. Banyuwangi,Pantai Pulau Merah,Kab. Banyuwangi,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+5,Taman Nasional Alas Purwo,Kab. Banyuwangi,Taman Nasional Alas Purwo,Kab. Banyuwangi,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+6,Candi Penataran,Kab. Blitar,Candi Penataran,Kab. Blitar,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+7,Pantai Tambakrejo,Kab. Blitar,Pantai Tambakrejo,Kab. Blitar,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+8,Pantai Serang,Kab. Blitar,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+9,Kayangan Api,Kab. Bojonegoro,Kayangan Api,Kab. Bojonegoro,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+10,Waduk Pacal,Kab. Bojonegoro,Waduk Pacal,Kab. Bojonegoro,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+11,Taman Rajekwesi,Kab. Bojonegoro,Taman Rajekwesi,Kab. Bojonegoro,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+12,Kawah Wurung,Kab. Bondowoso,Kawah Wurung,Kab. Bondowoso,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+13,Air Panas Blawan,Kab. Bondowoso,Air Terjun Blawan,Kab. Bondowoso,C. Kandidat konfirmasi manual,"Jangan gabungkan/ubah ID sebelum cocokkan alamat dan bukti sumber. Nama inti Blawan sama, tetapi tipe berbeda; wajib cek titik/alamat sebelum menggabungkan."
+14,Makam Sunan Giri,Kab. Gresik,Makam Sunan Giri,Kab. Gresik,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+15,Makam Maulana Malik Ibrahim,Kab. Gresik,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+16,Bukit Jamur,Kab. Gresik,Bukit Jamur Gresik,Kab. Gresik,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan wilayah; pertahankan ID lama.
+17,Pantai Papuma,Kab. Jember,Pantai Papuma,Kab. Jember,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+18,Pantai Watu Ulo,Kab. Jember,Pantai Watu Ulo,Kab. Jember,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+19,Air Terjun Tancak Kembar,Kab. Jember,Air Terjun Tancak Jember,Kab. Jember,C. Kandidat konfirmasi manual,"Jangan gabungkan/ubah ID sebelum cocokkan alamat dan bukti sumber. Nama inti dan wilayah sama, tetapi tambahan ?Kembar? hilang; wajib cek sumber/alamat."
+20,Makam Gus Dur (Tebuireng),Kab. Jombang,Makam Gus Dur (KH. Abdurrahman Wahid),Kab. Jombang,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan nama lengkap; pertahankan ID lama.
+21,Candi Arimbi,Kab. Jombang,Candi Rimbi,Kab. Jombang,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Kemungkinan variasi ejaan; perlu tinjau sumber/alamat sebelum menyimpan alias.
+22,Simpang Lima Gumul,Kab. Kediri,Monumen Simpang Lima Gumul (SLG),Kab. Kediri,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan jenis monumen dan singkatan.
+23,Gunung Kelud,Kab. Kediri,Gunung Kelud,Kab. Kediri,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+24,Candi Surowono,Kab. Kediri,Candi Surowono,Kab. Kediri,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+25,Wisata Bahari Lamongan,Kab. Lamongan,Wisata Bahari Lamongan (WBL),Kab. Lamongan,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan singkatan.
+26,Maharani Zoo dan Goa,Kab. Lamongan,Maharani Zoo & Goa,Kab. Lamongan,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+27,Makam Sunan Drajat,Kab. Lamongan,Makam Sunan Drajat & Museum,Kab. Lamongan,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama baru mencantumkan museum di kompleks; tinjau kesetaraan cakupan.
+28,Air Terjun Tumpak Sewu,Kab. Lumajang,Air Terjun Tumpak Sewu,Kab. Lumajang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+29,Puncak B29,Kab. Lumajang,Puncak B29 (Negeri di Atas Awan),Kab. Lumajang,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan julukan.
+30,Monumen Kresek,Kab. Madiun,Monumen Kresek,Kab. Madiun,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+31,Waduk Widas,Kab. Madiun,Waduk Bening Widas,Kab. Madiun,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan nama resmi/varian; tinjau alamat.
+32,Telaga Sarangan,Kab. Magetan,Telaga Sarangan,Kab. Magetan,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+33,Cemoro Sewu,Kab. Magetan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+34,Telaga Wahyu,Kab. Magetan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+35,Pantai Balekambang,Kab. Malang,Pantai Balekambang,Kab. Malang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+36,Pantai Tiga Warna,Kab. Malang,Pantai Tiga Warna,Kab. Malang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+37,Coban Rondo,Kab. Malang,Coban Rondo,Kab. Malang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+38,Candi Singosari,Kab. Malang,Candi Singosari,Kab. Malang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+39,Candi Bajang Ratu,Kab. Mojokerto,Candi Bajang Ratu,Kab. Mojokerto,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+40,Museum Majapahit,Kab. Mojokerto,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+41,Pemandian Air Panas Padusan,Kab. Mojokerto,Pemandian Air Panas Padusan Pacet,Kab. Mojokerto,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan Pacet.
+42,Air Terjun Sedudo,Kab. Nganjuk,Air Terjun Sedudo,Kab. Nganjuk,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+43,Candi Lor,Kab. Nganjuk,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+44,Benteng Van den Bosch,Kab. Ngawi,Benteng Van Den Bosch (Benteng Pendem),Kab. Ngawi,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan nama populer.
+45,Museum Trinil,Kab. Ngawi,Museum Trinil,Kab. Ngawi,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+46,Goa Gong,Kab. Pacitan,Goa Gong,Kab. Pacitan,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+47,Pantai Klayar,Kab. Pacitan,Pantai Klayar,Kab. Pacitan,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+48,Pantai Teleng Ria,Kab. Pacitan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+49,Pantai Talang Siring,Kab. Pamekasan,Pantai Talang Siring,Kab. Pamekasan,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+50,Monumen Arek Lancor,Kab. Pamekasan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+51,Taman Safari Indonesia II,Kab. Pasuruan,Taman Safari Prigen,Kab. Pasuruan,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Kandidat alias merek/lokasi; tinjau sumber karena nama berbeda.
+52,Candi Jawi,Kab. Pasuruan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+53,Air Terjun Kakek Bodo,Kab. Pasuruan,Air Terjun Kakek Bodo,Kab. Pasuruan,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+54,Telaga Ngebel,Kab. Ponorogo,Telaga Ngebel,Kab. Ponorogo,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+55,Masjid Tegalsari,Kab. Ponorogo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+56,Air Terjun Pletuk,Kab. Ponorogo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+57,Gunung Bromo,Kab. Probolinggo,Gunung Bromo,Kab. Probolinggo / Pasuruan / Malang / Lumajang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain. Wilayah berubah/meluas; tinjau nilai wilayah sebelum update.
+58,Air Terjun Madakaripura,Kab. Probolinggo,Air Terjun Madakaripura,Kab. Probolinggo,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+59,Pantai Bentar,Kab. Probolinggo,Pantai Bentar,Kab. Probolinggo,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+60,Pantai Camplong,Kab. Sampang,Pantai Camplong,Kab. Sampang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+61,Air Terjun Toroan,Kab. Sampang,Air Terjun Toroan,Kab. Sampang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+62,Hutan Kera Nepa,Kab. Sampang,Hutan Kera Nepa,Kab. Sampang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+63,Candi Pari,Kab. Sidoarjo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+64,Museum Mpu Tantular,Kab. Sidoarjo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+65,Kampung Batik Jetis,Kab. Sidoarjo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+66,Taman Nasional Baluran,Kab. Situbondo,Taman Nasional Baluran,Kab. Situbondo,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+67,Pantai Pasir Putih Situbondo,Kab. Situbondo,Pantai Pasir Putih Situbondo,Kab. Situbondo,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+68,Keraton Sumenep,Kab. Sumenep,,,E. Lama tidak ditemukan,"Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata. Ada nama serupa hanya di sheet Sumber dan Verifikasi, bukan baris destinasi utama; jangan impor sebagai destinasi tanpa keputusan."
+69,Masjid Jamik Sumenep,Kab. Sumenep,Masjid Jamik Sumenep,Kab. Sumenep,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+70,Pantai Lombang,Kab. Sumenep,Pantai Lombang,Kab. Sumenep,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+71,Pantai Prigi,Kab. Trenggalek,Pantai Prigi,Kab. Trenggalek,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+72,Pantai Karanggongso,Kab. Trenggalek,Pantai Karanggongso,Kab. Trenggalek,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+73,Goa Lowo,Kab. Trenggalek,Goa Lowo Trenggalek,Kab. Trenggalek,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan wilayah.
+74,Goa Akbar,Kab. Tuban,Goa Akbar,Kab. Tuban,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+75,Makam Sunan Bonang,Kab. Tuban,Makam Sunan Bonang,Kab. Tuban,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+76,Pantai Boom Tuban,Kab. Tuban,Pantai Boom,Kab. Tuban,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama wilayah dihilangkan pada workbook; alamat/wilayah cocok.
+77,Air Terjun Nglirip,Kab. Tuban,Air Terjun Nglirip,Kab. Tuban,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+78,Pantai Popoh,Kab. Tulungagung,Pantai Popoh,Kab. Tulungagung,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+79,Pantai Sine,Kab. Tulungagung,Pantai Sine,Kab. Tulungagung,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+80,Candi Gayatri,Kab. Tulungagung,Candi Gayatri (Boyolangu),Kab. Tulungagung,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan lokasi.
+81,Jatim Park 2,Kota Batu,Jawa Timur Park 2 (Batu Secret Zoo & Museum Satwa),Kota Batu,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas; pertahankan ID lama setelah kesetaraan dikonfirmasi.
+82,Museum Angkut,Kota Batu,Museum Angkut,Kota Batu,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+83,Selecta,Kota Batu,Selecta,Kota Batu,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+84,Coban Talun,Kota Batu,Coban Talun,Kota Batu,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+85,Makam Bung Karno,Kota Blitar,Makam Bung Karno,Kota Blitar,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+86,Istana Gebang,Kota Blitar,Istana Gebang,Kota Blitar,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+87,Monumen PETA,Kota Blitar,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+88,Goa Selomangleng,Kota Kediri,Goa Selomangleng,Kota Kediri,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+89,Taman Sekartaji,Kota Kediri,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+90,Museum Airlangga,Kota Kediri,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+91,Alun-Alun Kota Madiun,Kota Madiun,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+92,Kampung Warna-Warni Jodipan,Kota Malang,Kampung Warna-Warni Jodipan,Kota Malang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+93,Alun-Alun Tugu,Kota Malang,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+94,Museum Brawijaya,Kota Malang,Museum Brawijaya,Kota Malang,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+95,Alun-Alun Kota Mojokerto,Kota Mojokerto,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+96,Masjid Agung Al-Anwar Pasuruan,Kota Pasuruan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+97,Alun-Alun Kota Pasuruan,Kota Pasuruan,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+98,Pantai Permata,Kota Probolinggo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+99,Hutan Mangrove Kota Probolinggo,Kota Probolinggo,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+100,Tugu Pahlawan,Kota Surabaya,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.
+101,Kebun Binatang Surabaya,Kota Surabaya,Kebun Binatang Surabaya (KBS),Kota Surabaya,"B. Sama, nama berubah",Tinjau alias dan wilayah; setelah disetujui pertahankan ID lama. Nama diperluas dengan singkatan.
+102,House of Sampoerna,Kota Surabaya,House of Sampoerna,Kota Surabaya,A. Identik,Pertahankan ID lama; perbarui hanya enam kolom yang dipetakan dan tidak mengosongkan atribut lain.
+103,Kenjeran Park,Kota Surabaya,Atlantic Land (Kenjeran Park),Kota Surabaya,C. Kandidat konfirmasi manual,Jangan gabungkan/ubah ID sebelum cocokkan alamat dan bukti sumber. Workbook menamai satu atraksi dalam kawasan; belum tentu identik dengan seluruh Kenjeran Park.
+104,Masjid Muhammad Cheng Hoo Surabaya,Kota Surabaya,,,E. Lama tidak ditemukan,Pertahankan aktif dan tetap ditampilkan; tidak ada pasangan terkonfirmasi pada Data Wisata.

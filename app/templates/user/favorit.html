@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Favorit Saya – Jelajah Jatim{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800">Destinasi Favorit</h1>
+      <p class="text-sm text-gray-400 mt-0.5">Koleksi destinasi yang Anda simpan</p>
+    </div>
+    <span class="bg-emerald-100 text-emerald-700 text-sm font-medium px-3 py-1 rounded-full">
+      {{ destinations | length if destinations else 0 }} tempat
+    </span>
+  </div>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="mb-4 px-4 py-3 rounded-lg text-sm
+        {% if category == 'danger' %}bg-red-50 text-red-700 border border-red-200
+        {% elif category == 'success' %}bg-green-50 text-green-700 border border-green-200
+        {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  {% if destinations %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for d in destinations %}
+        <div class="bg-white rounded-2xl shadow hover:shadow-md transition overflow-hidden group">
+
+          <!-- Foto -->
+          <a href="{{ url_for('catalog.detail', dest_id=d.id) }}">
+            <div class="relative h-44 bg-gray-100 overflow-hidden">
+              <img src="{{ d.foto }}" alt="{{ d.nama_wisata }}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy"
+                onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'" />
+              {% if d.kategori %}
+                <span class="absolute top-2 left-2 bg-emerald-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">
+                  {{ d.kategori.nama if d.kategori.nama is defined else d.kategori }}
+                </span>
+              {% endif %}
+            </div>
+          </a>
+
+          <!-- Konten -->
+          <div class="p-4">
+            <a href="{{ url_for('catalog.detail', dest_id=d.id) }}">
+              <h3 class="font-semibold text-sm text-gray-800 hover:text-emerald-700 transition line-clamp-1">
+                {{ d.nama_wisata }}
+              </h3>
+            </a>
+            <p class="text-xs text-gray-400 mt-0.5">{{ d.kabupaten_kota }}</p>
+
+            <div class="mt-3 flex items-center justify-between">
+              <span class="text-sm text-gray-600">
+                {% if d.rating %}
+                  ⭐ {{ "%.1f"|format(d.rating) }}
+                {% else %}
+                  <span class="text-xs text-gray-300">Belum tersedia</span>
+                {% endif %}
+              </span>
+
+              <!-- Tombol Hapus Favorit -->
+              <form method="POST"
+                action="{{ url_for('user.toggle_favorit', dest_id=d.id) }}"
+                x-data
+                @submit.prevent="
+                  if (confirm('Hapus {{ d.nama_wisata }} dari favorit?')) $el.submit()
+                ">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit"
+                  class="text-xs text-red-500 hover:text-red-700 border border-red-200 hover:bg-red-50 px-3 py-1 rounded-lg transition">
+                  Hapus
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="text-center py-16 text-gray-400">
+      <span class="text-5xl block mb-4">❤️</span>
+      <p class="text-lg font-medium text-gray-600">Belum ada favorit</p>
+      <p class="text-sm mt-1">Tambahkan destinasi ke favorit saat menjelajahi katalog.</p>
+      <a href="{{ url_for('catalog.index') }}"
+        class="mt-4 inline-block bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-6 py-2.5 rounded-xl transition">
+        Jelajahi Katalog
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

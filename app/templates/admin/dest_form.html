@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Edit' if dest else 'Tambah' }} Destinasi – Jelajah Jatim{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">
+          {{ 'Edit Destinasi' if dest else 'Tambah Destinasi Baru' }}
+        </h1>
+        {% if dest %}
+          <p class="text-sm text-gray-400 mt-0.5">ID: {{ dest.id }}</p>
+        {% endif %}
+      </div>
+      <a href="{{ url_for('admin.dest_list') }}" class="text-sm text-gray-500 hover:text-gray-700">
+        ← Kembali
+      </a>
+    </div>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="mb-4 px-4 py-3 rounded-lg text-sm
+          {% if category == 'danger' %}bg-red-50 text-red-700 border border-red-200
+          {% elif category == 'success' %}bg-green-50 text-green-700 border border-green-200
+          {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+      action="{{ url_for('admin.dest_edit', dest_id=dest.id) if dest else url_for('admin.dest_add') }}"
+      novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Nama Wisata -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Nama Wisata <span class="text-red-400">*</span></label>
+          <input type="text" name="nama_wisata" required
+            value="{{ dest.nama_wisata if dest else '' }}"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Kabupaten/Kota -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Kabupaten/Kota <span class="text-red-400">*</span></label>
+          <input type="text" name="kabupaten_kota" required
+            value="{{ dest.kabupaten_kota if dest else '' }}"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Kategori -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Kategori <span class="text-red-400">*</span></label>
+          <select name="kategori_slug" required
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+            <option value="">Pilih kategori...</option>
+            {% if categories %}
+              {% for cat in categories %}
+                <option value="{{ cat.slug }}"
+                  {% if dest and dest.kategori_slug == cat.slug %}selected{% endif %}>
+                  {{ cat.nama }}
+                </option>
+              {% endfor %}
+            {% endif %}
+          </select>
+        </div>
+
+        <!-- Alamat -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
+          <input type="text" name="alamat"
+            value="{{ dest.alamat if dest else '' }}"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Deskripsi -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+          <textarea name="deskripsi" rows="4"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition resize-none"
+            placeholder="Deskripsi singkat destinasi..."
+          >{{ dest.deskripsi if dest else '' }}</textarea>
+        </div>
+
+        <!-- Harga Tiket -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Harga Tiket</label>
+          <input type="text" name="harga_tiket"
+            value="{{ dest.harga_tiket if dest else '' }}"
+            placeholder="cth: Rp 10.000, Gratis"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Jam Operasional -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Jam Operasional</label>
+          <input type="text" name="jam_operasional"
+            value="{{ dest.jam_operasional if dest else '' }}"
+            placeholder="cth: 08.00–17.00 WIB"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Fasilitas -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Fasilitas</label>
+          <input type="text" name="fasilitas"
+            value="{{ dest.fasilitas if dest else '' }}"
+            placeholder="Parkir, Toilet, Warung Makan, ... (pisahkan dengan koma)"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+          <p class="text-xs text-gray-400 mt-1">Pisahkan setiap fasilitas dengan tanda koma.</p>
+        </div>
+
+        <!-- Access Score -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Aksesibilitas (1–5)</label>
+          <select name="access_score"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+            <option value="">Pilih skor...</option>
+            {% for s in [1,2,3,4,5] %}
+              <option value="{{ s }}"
+                {% if dest and dest.access_score == s %}selected{% endif %}>
+                {{ s }} – {{ ['Sangat Sulit','Sulit','Sedang','Mudah','Sangat Mudah'][s-1] }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Rating Manual -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Rating (1.0–5.0)</label>
+          <input type="number" name="rating" min="1" max="5" step="0.1"
+            value="{{ dest.rating if dest and dest.rating else '' }}"
+            placeholder="cth: 4.3"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Website Resmi -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Website Resmi</label>
+          <input type="url" name="website_resmi"
+            value="{{ dest.website_resmi if dest else '' }}"
+            placeholder="https://..."
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Latitude -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Latitude</label>
+          <input type="number" name="latitude" step="any"
+            value="{{ dest.latitude if dest else '' }}"
+            placeholder="cth: -7.983908"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+        <!-- Longitude -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Longitude</label>
+          <input type="number" name="longitude" step="any"
+            value="{{ dest.longitude if dest else '' }}"
+            placeholder="cth: 112.626824"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+        </div>
+
+      </div>
+
+      <!-- Submit -->
+      <div class="mt-7 flex items-center gap-3">
+        <button type="submit"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-2.5 rounded-xl transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
+          {{ 'Simpan Perubahan' if dest else 'Tambah Destinasi' }}
+        </button>
+        <a href="{{ url_for('admin.dest_list') }}" class="text-sm text-gray-500 hover:text-gray-700">
+          Batal
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

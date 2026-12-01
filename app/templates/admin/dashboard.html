@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin – Jelajah Jatim{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Dashboard Admin</h1>
+    <p class="text-sm text-gray-400 mt-1">Pantau dan kelola sistem Jelajah Jatim</p>
+  </div>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="mb-4 px-4 py-3 rounded-lg text-sm
+        {% if category == 'danger' %}bg-red-50 text-red-700 border border-red-200
+        {% elif category == 'success' %}bg-green-50 text-green-700 border border-green-200
+        {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  <!-- Stat Cards -->
+  <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Destinasi</p>
+      <p class="text-3xl font-bold text-emerald-600">{{ stats.total_dest if stats else 0 }}</p>
+      <a href="{{ url_for('admin.dest_list') }}" class="text-xs text-emerald-600 hover:underline mt-1 block">Kelola →</a>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Pengguna</p>
+      <p class="text-3xl font-bold text-blue-600">{{ stats.total_users if stats else 0 }}</p>
+      <a href="{{ url_for('admin.user_list') }}" class="text-xs text-blue-600 hover:underline mt-1 block">Kelola →</a>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Rating</p>
+      <p class="text-3xl font-bold text-yellow-500">{{ stats.total_ratings if stats else 0 }}</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Interaksi</p>
+      <p class="text-3xl font-bold text-purple-600">{{ stats.total_interactions if stats else 0 }}</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Destinasi Dinilai</p>
+      <p class="text-3xl font-bold text-indigo-600">{{ stats.rated_destinations if stats else 0 }}</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">Total Favorit</p>
+      <p class="text-3xl font-bold text-red-500">{{ stats.total_favs if stats else 0 }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <h2 class="font-semibold text-gray-700 mb-1">Distribusi Rating Pengguna</h2>
+      <p class="text-xs text-gray-400 mb-3">Rating terkini per pasangan pengguna-destinasi</p>
+      <canvas id="chartRating" height="160"></canvas>
+    </section>
+    <section class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <h2 class="font-semibold text-gray-700 mb-1">Aktivitas 30 Hari Terakhir</h2>
+      <p class="text-xs text-gray-400 mb-3">Jumlah event dan pengguna aktif unik per hari</p>
+      <canvas id="chartAktivitas" height="160"></canvas>
+    </section>
+  </div>
+
+  <!-- Grafik + Status -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+
+    <!-- Pie: Distribusi Kategori -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <h2 class="font-semibold text-gray-700 mb-4">Distribusi Kategori</h2>
+      <canvas id="chartKategori" height="220"></canvas>
+    </div>
+
+    <!-- Bar: Kualitas Data -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <h2 class="font-semibold text-gray-700 mb-4">Kualitas Data</h2>
+      <canvas id="chartKualitas" height="220"></canvas>
+    </div>
+
+    <!-- Status Sistem & Tombol Rebuild -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+      <h2 class="font-semibold text-gray-700 mb-4">Status Sistem</h2>
+
+      <div class="space-y-3 mb-5">
+        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+          <span class="text-sm text-gray-600">Content-Based Filtering</span>
+          {% if cbf_ready %}
+            <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">✓ Aktif</span>
+          {% else %}
+            <span class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded-full font-medium">✗ Tidak Aktif</span>
+          {% endif %}
+        </div>
+        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+          <div>
+            <span class="text-sm text-gray-600">Collaborative Filtering</span>
+            {% if cf_status %}
+              <p class="text-xs text-gray-400 mt-0.5">{{ cf_status }}</p>
+            {% endif %}
+          </div>
+          {% if cf_ready %}
+            <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">✓ Aktif</span>
+          {% else %}
+            <span class="text-xs bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full font-medium">⚠ Terbatas</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Tombol Rebuild -->
+      <div class="space-y-2">
+        <form method="POST" action="{{ url_for('admin.rebuild_cbf_route') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium py-2 rounded-xl transition">
+            🔄 Rebuild CBF
+          </button>
+        </form>
+        <form method="POST" action="{{ url_for('admin.rebuild_cf_route') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-xl transition">
+            🔄 Rebuild CF
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <a href="{{ url_for('admin.recommendation_evaluation') }}"
+      class="flex items-center gap-4 bg-white border border-emerald-100 rounded-2xl shadow-sm p-5 hover:border-emerald-300 hover:shadow transition">
+      <span class="text-3xl">📊</span>
+      <div>
+        <p class="font-semibold text-gray-700">Evaluasi Rekomendasi</p>
+        <p class="text-xs text-gray-400">Precision, Recall, F1, NDCG, dan coverage</p>
+      </div>
+    </a>
+    <a href="{{ url_for('admin.dest_list') }}"
+      class="flex items-center gap-4 bg-white border border-gray-100 rounded-2xl shadow-sm p-5 hover:border-emerald-200 hover:shadow transition">
+      <span class="text-3xl">🏖️</span>
+      <div>
+        <p class="font-semibold text-gray-700">Kelola Destinasi</p>
+        <p class="text-xs text-gray-400">Tambah, edit, hapus data wisata</p>
+      </div>
+    </a>
+    <a href="{{ url_for('admin.user_list') }}"
+      class="flex items-center gap-4 bg-white border border-gray-100 rounded-2xl shadow-sm p-5 hover:border-blue-200 hover:shadow transition">
+      <span class="text-3xl">👥</span>
+      <div>
+        <p class="font-semibold text-gray-700">Kelola Pengguna</p>
+        <p class="text-xs text-gray-400">Aktifkan atau nonaktifkan akun</p>
+      </div>
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  // Pie: Distribusi Kategori
+  const catData = {{ cat_dist | tojson if cat_dist else '{}' }};
+  const catLabels = Object.keys(catData);
+  const catValues = Object.values(catData);
+
+  new Chart(document.getElementById('chartKategori'), {
+    type: 'pie',
+    data: {
+      labels: catLabels,
+      datasets: [{
+        data: catValues,
+        backgroundColor: [
+          '#059669','#0284c7','#d97706','#7c3aed','#db2777',
+          '#065f46','#1d4ed8','#92400e','#4c1d95','#9d174d'
+        ],
+        borderWidth: 1,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } }
+      }
+    }
+  });
+
+  // Bar: Kualitas Data
+  const qualData = {{ quality_dist | tojson if quality_dist else '{}' }};
+  const qualLabels = Object.keys(qualData);
+  const qualValues = Object.values(qualData);
+
+  new Chart(document.getElementById('chartKualitas'), {
+    type: 'bar',
+    data: {
+      labels: qualLabels,
+      datasets: [{
+        label: 'Jumlah Destinasi',
+        data: qualValues,
+        backgroundColor: '#059669',
+        borderRadius: 6,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 1, font: { size: 11 } }
+        },
+        x: {
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+
+  const ratingData = {{ rating_dist | tojson }};
+  new Chart(document.getElementById('chartRating'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(ratingData).map(value => `${value} bintang`),
+      datasets: [{ label: 'Jumlah rating', data: Object.values(ratingData),
+        backgroundColor: ['#dc2626','#f97316','#eab308','#84cc16','#059669'],
+        borderRadius: 6 }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+
+  new Chart(document.getElementById('chartAktivitas'), {
+    type: 'line',
+    data: {
+      labels: {{ activity_labels | tojson }},
+      datasets: [
+        { label: 'Event interaksi', data: {{ activity_interactions | tojson }},
+          borderColor: '#059669', backgroundColor: '#d1fae5', tension: 0.25 },
+        { label: 'Pengguna aktif unik', data: {{ activity_users | tojson }},
+          borderColor: '#7c3aed', backgroundColor: '#ede9fe', tension: 0.25 }
+      ]
+    },
+    options: { responsive: true, interaction: { intersect: false, mode: 'index' },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+  });
+</script>
+{% endblock %}

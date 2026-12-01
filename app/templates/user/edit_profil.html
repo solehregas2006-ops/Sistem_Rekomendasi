@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profil – Jelajah Jatim{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-10">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-gray-800">Edit Profil</h1>
+      <p class="text-sm text-gray-400 mt-1">Perbarui informasi akun Anda</p>
+    </div>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="mb-4 px-4 py-3 rounded-lg text-sm
+          {% if category == 'danger' %}bg-red-50 text-red-700 border border-red-200
+          {% elif category == 'success' %}bg-green-50 text-green-700 border border-green-200
+          {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('user.edit_profil') }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <fieldset class="mb-6">
+        <legend class="block text-sm font-medium text-gray-700 mb-1">Pilih avatar</legend>
+        <p class="text-xs text-gray-400 mb-3">Pilihan tersimpan untuk akun Anda saja.</p>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+          {% for filename, label in avatar_choices %}
+          {% set avatar_path = url_for('static', filename='img/avatars/' ~ filename) %}
+          <label class="avatar-option cursor-pointer rounded-2xl border p-2 text-center transition hover:-translate-y-1 hover:shadow-md">
+            <input class="sr-only" type="radio" name="avatar_choice" value="{{ filename }}" {{ 'checked' if current_user.avatar_url == avatar_path or (loop.first and (not current_user.avatar_url or not current_user.avatar_url.startswith('/static/img/avatars/'))) else '' }} aria-label="{{ label }}">
+            <img src="{{ avatar_path }}" alt="" class="mx-auto w-16 h-16 sm:w-20 sm:h-20 avatar-float">
+            <span class="block text-xs font-medium text-gray-600 mt-1">{{ label }}</span>
+            <span class="avatar-selected hidden text-[11px] text-emerald-700 font-semibold">Dipilih</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <!-- Nama Lengkap -->
+      <div class="mb-5">
+        <label for="nama_lengkap" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+        <input
+          type="text"
+          id="nama_lengkap"
+          name="nama_lengkap"
+          required
+          value="{{ current_user.nama_lengkap or '' }}"
+          class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"
+        />
+      </div>
+
+      <hr class="my-5 border-gray-100" />
+      <p class="text-xs text-gray-400 mb-4">Kosongkan kolom password jika tidak ingin mengubah.</p>
+
+      <!-- Password Baru -->
+      <div class="mb-4">
+        <label for="new_password" class="block text-sm font-medium text-gray-700 mb-1">Password Baru</label>
+        <div class="relative" x-data="{ show: false }">
+          <input
+            :type="show ? 'text' : 'password'"
+            id="new_password"
+            name="new_password"
+            minlength="8"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition pr-11"
+            placeholder="minimal 8 karakter"
+          />
+          <button type="button" @click="show = !show"
+            class="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600">
+            <svg x-show="!show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-3-9C7.477 3 2 9.477 2 12s5.477 9 10 9 10-4.477 10-9S16.523 3 12 3z"/>
+            </svg>
+            <svg x-show="show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M3 3l18 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Konfirmasi Password -->
+      <div class="mb-6">
+        <label for="confirm_password" class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password Baru</label>
+        <div class="relative" x-data="{ show: false }">
+          <input
+            :type="show ? 'text' : 'password'"
+            id="confirm_password"
+            name="confirm_password"
+            minlength="8"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition pr-11"
+            placeholder="ulangi password baru"
+          />
+          <button type="button" @click="show = !show"
+            class="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600">
+            <svg x-show="!show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-3-9C7.477 3 2 9.477 2 12s5.477 9 10 9 10-4.477 10-9S16.523 3 12 3z"/>
+            </svg>
+            <svg x-show="show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M3 3l18 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="submit"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl transition">
+          Simpan Perubahan
+        </button>
+        <a href="{{ url_for('user.profil') }}" class="text-sm text-gray-500 hover:text-gray-700">Batal</a>
+      </div>
+    </form>
+  </div>
+</div>
+<style>
+  .avatar-option:has(input:checked) { border-color:#059669; background:#ecfdf5; box-shadow:0 0 0 2px #a7f3d0; }
+  .avatar-option:has(input:checked) .avatar-selected { display:block; }
+  .avatar-option:focus-within { outline:2px solid #059669; outline-offset:2px; }
+  .avatar-float { animation:avatar-float 3.8s ease-in-out infinite; }
+  .avatar-option:nth-child(3n) .avatar-float { animation-delay:.35s; }
+  @keyframes avatar-float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-3px) } }
+  @media (prefers-reduced-motion:reduce) { .avatar-float { animation:none; } }
+</style>
+{% endblock %}

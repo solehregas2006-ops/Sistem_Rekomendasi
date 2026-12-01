@@ -1,0 +1,52 @@
+# ── Kredensial & konfigurasi lokal ──────────────────────────────────
+.env
+*.env
+*.env.*
+instance/
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# ── Virtual environment ──────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.Python
+
+# ── Database dump & backup (berisi data sensitif) ────────────────────
+backups/
+*.sql
+*.dump
+*.bak
+
+# ── File besar / data mentah ─────────────────────────────────────────
+data wisata akhir.xlsx
+wisata_awal.csv
+dataset_hasil/
+
+# ── OS & editor ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Log ──────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Pytest & coverage ────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/

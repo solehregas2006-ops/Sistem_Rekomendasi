@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Login – Jelajah Jatim{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4">
+  <div class="w-full max-w-md">
+    <!-- Card -->
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+      <!-- Logo / Judul -->
+      <div class="text-center mb-8">
+        <span class="text-3xl">🗺️</span>
+        <h1 class="mt-2 text-2xl font-bold text-gray-800">Jelajah Jatim</h1>
+        <p class="text-sm text-gray-500 mt-1">Masuk ke akun Anda</p>
+      </div>
+
+      <!-- Flash messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="mb-4 px-4 py-3 rounded-lg text-sm
+            {% if category == 'danger' %}bg-red-50 text-red-700 border border-red-200
+            {% elif category == 'success' %}bg-green-50 text-green-700 border border-green-200
+            {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endwith %}
+
+      <!-- Form -->
+      <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+        {% if form is defined %}{{ form.hidden_tag() }}{% else %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />{% endif %}
+
+        <!-- Identifier -->
+        <div class="mb-5">
+          <label for="identifier" class="block text-sm font-medium text-gray-700 mb-1">
+            Username atau Email
+          </label>
+          <input
+            type="text"
+            id="identifier"
+            name="identifier"
+            required
+            value="{{ request.form.get('identifier', '') }}"
+            class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"
+            placeholder="username atau email@domain.com"
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="mb-5">
+          <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
+            Password
+          </label>
+          <div class="relative" x-data="{ show: false }">
+            <input
+              :type="show ? 'text' : 'password'"
+              id="password"
+              name="password"
+              required
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition pr-11"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              @click="show = !show"
+              class="absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-gray-600"
+            >
+              <svg x-show="!show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-3-9C7.477 3 2 9.477 2 12s5.477 9 10 9 10-4.477 10-9S16.523 3 12 3z"/>
+              </svg>
+              <svg x-show="show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember me -->
+        <div class="flex items-center mb-6">
+          <input
+            type="checkbox"
+            id="remember_me"
+            name="remember_me"
+            class="h-4 w-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500"
+          />
+          <label for="remember_me" class="ml-2 text-sm text-gray-600">Ingat saya</label>
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-lg transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+        >
+          Masuk
+        </button>
+      </form>
+
+      <!-- Link register -->
+      <p class="mt-6 text-center text-sm text-gray-500">
+        Belum punya akun?
+        <a href="{{ url_for('auth.register') }}" class="text-emerald-600 hover:text-emerald-700 font-medium">
+          Daftar sekarang
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Rekomendasi Wisata – Jelajah Jatim{% endblock %}
+{% block content %}
+<main class="max-w-7xl mx-auto px-4 py-8">
+  <header class="mb-8">
+    <p class="text-sm font-semibold text-emerald-700">JELAJAH JATIM</p>
+    <h1 class="text-3xl font-bold text-gray-900 mt-1">Rekomendasi untuk Anda</h1>
+    <p class="text-gray-500 mt-2">Dibentuk dari rating pribadi, destinasi serupa, dan riwayat penjelajahan Anda.</p>
+  </header>
+
+  {% if method_info.method_used %}
+  <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 mb-7 text-sm text-emerald-900">
+    <span class="font-semibold">Metode: {{ method_info.method_used|replace('_',' ')|title }}</span>
+    {% if method_info.method_used == 'hybrid' %}
+      <span class="ml-2">Bobot adaptif CBF {{ '%.0f'|format(method_info.cbf_weight * 100) }}% · CF {{ '%.0f'|format(method_info.cf_weight * 100) }}%</span>
+    {% elif method_info.method_used == 'cbf_fallback' %}
+      <span class="ml-2">CF belum cukup didukung rating; hasil memakai fitur destinasi dan preferensi Anda.</span>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if current_user.is_authenticated and recommendation_groups %}
+    {% for group in recommendation_groups %}
+    <section class="mb-9" aria-label="{{ group.title }}">
+      <div class="flex items-end justify-between mb-3">
+        <div><h2 class="text-xl font-bold text-gray-800">{{ group.title }}</h2>
+          <p class="text-sm text-gray-500">Wisata yang belum Anda beri rating</p></div>
+        <div class="hidden sm:flex gap-2">
+          <button type="button" aria-label="Geser kiri" onclick="document.getElementById('group-{{ loop.index }}').scrollBy({left:-320,behavior:'smooth'})" class="rounded-full border px-3 py-2 hover:bg-gray-50">←</button>
+          <button type="button" aria-label="Geser kanan" onclick="document.getElementById('group-{{ loop.index }}').scrollBy({left:320,behavior:'smooth'})" class="rounded-full border px-3 py-2 hover:bg-gray-50">→</button>
+        </div>
+      </div>
+      <div id="group-{{ loop.index }}" class="flex gap-4 overflow-x-auto scroll-smooth pb-4 snap-x">
+        {% for item in group['items'] %}{% set d = item.dest %}
+        <article class="w-64 sm:w-72 shrink-0 snap-start bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-md transition">
+          <a href="{{ url_for('catalog.detail', dest_id=d.id) }}" class="block">
+            <div class="h-40 bg-gray-100"><img src="{{ d.foto }}" alt="{{ d.nama_wisata }}" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'"></div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 line-clamp-2">{{ d.nama_wisata }}</h3>
+              <p class="text-sm text-gray-500 mt-1">{{ d.kabupaten_kota }}</p>
+              <span class="inline-block mt-2 rounded-full bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1">{{ d.category.nama if d.category else d.kategori_slug or 'Wisata' }}</span>
+              <p class="text-sm text-amber-600 mt-2">{% if d.rating %}★ {{ '%.1f'|format(d.rating) }}{% else %}<span class="text-xs text-gray-400">Rating belum tersedia</span>{% endif %}</p>
+              <span class="inline-block mt-2 rounded-full bg-gray-100 text-gray-600 text-xs px-2 py-1">{{ item.method|upper }}</span>
+              <p class="text-xs text-gray-500 mt-3">{{ item.reason }}</p>
+              {% if item.score is not none %}<p class="text-xs text-emerald-700 mt-2">{{ item.score_label or 'Skor personal' }}: {{ '%.2f'|format(item.score) }}</p>{% endif %}
+            </div>
+          </a>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  {% elif recs %}
+    <section class="mb-8">
+      <div class="flex items-end justify-between mb-3"><h2 class="text-xl font-bold text-gray-800">Destinasi untuk mulai dijelajahi</h2>
+        <div class="hidden sm:flex gap-2">
+          <button type="button" aria-label="Geser kiri" onclick="document.getElementById('starter-recommendations').scrollBy({left:-320,behavior:'smooth'})" class="rounded-full border px-3 py-2 hover:bg-gray-50">←</button>
+          <button type="button" aria-label="Geser kanan" onclick="document.getElementById('starter-recommendations').scrollBy({left:320,behavior:'smooth'})" class="rounded-full border px-3 py-2 hover:bg-gray-50">→</button>
+        </div>
+      </div>
+      <div id="starter-recommendations" class="flex gap-4 overflow-x-auto scroll-smooth pb-4 snap-x">
+      {% for item in recs %}{% set d = item.dest %}
+        <article class="w-64 sm:w-72 shrink-0 snap-start bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <a href="{{ url_for('catalog.detail', dest_id=d.id) }}">
+            <div class="h-40 bg-gray-100"><img src="{{ d.foto }}" alt="{{ d.nama_wisata }}" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/placeholder/default.svg') }}'"></div>
+            <div class="p-4"><h3 class="font-semibold text-gray-900">{{ d.nama_wisata }}</h3><p class="text-sm text-gray-500 mt-1">{{ d.kabupaten_kota }}</p><span class="inline-block mt-2 rounded-full bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1">{{ d.category.nama if d.category else d.kategori_slug or 'Wisata' }}</span><p class="text-sm text-amber-600 mt-2">{% if d.rating %}★ {{ '%.1f'|format(d.rating) }}{% else %}<span class="text-xs text-gray-400">Rating belum tersedia</span>{% endif %}</p><span class="inline-block mt-2 rounded-full bg-gray-100 text-gray-600 text-xs px-2 py-1">{{ item.method|upper }}</span><p class="text-xs text-gray-500 mt-3">{{ item.reason }}</p>{% if item.score is not none %}<p class="text-xs text-emerald-700 mt-2">Skor: {{ '%.3f'|format(item.score) }}</p>{% endif %}</div>
+          </a>
+        </article>
+      {% endfor %}
+      </div>
+    </section>
+  {% else %}
+    <div class="rounded-2xl bg-white border p-10 text-center"><h2 class="font-semibold text-gray-800">Belum ada rekomendasi</h2><p class="text-gray-500 mt-2">Jelajahi destinasi dan beri rating untuk membentuk preferensi Anda.</p><a class="inline-block mt-4 text-emerald-700 font-semibold" href="{{ url_for('catalog.index') }}">Buka katalog →</a></div>
+  {% endif %}
+</main>
+{% endblock %}
