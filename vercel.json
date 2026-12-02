@@ -1,33 +1,8 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "index.py",
-      "use": "@vercel/python",
-      "config": {
-        "excludeFiles": [
-          "backups/**",
-          "dataset_hasil/**",
-          "tests/**",
-          "docs/**",
-          "database/**",
-          "app/static/**"
-        ]
-      }
-    },
-    {
-      "src": "public/**",
-      "use": "@vercel/static"
+  "functions": {
+    "index.py": {
+      "maxDuration": 60
     }
-  ],
-  "routes": [
-    {
-      "src": "/static/(.*)",
-      "dest": "/public/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.py"
-    }
-  ]
+  }
 }

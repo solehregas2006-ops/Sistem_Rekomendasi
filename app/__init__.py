@@ -31,8 +31,14 @@ def create_app(config_name: str = "default") -> Flask:
 
     @app.context_processor
     def inject_navigation_categories():
-        from app.models.destination import Category
-        return {"nav_categories": Category.query.order_by(Category.nama).all()}
+        """Kategori navbar; tahan banting saat database belum siap
+        (mis. environment Vercel belum dikonfigurasi) agar halaman
+        tetap dirender dengan navbar tanpa kategori."""
+        try:
+            from app.models.destination import Category
+            return {"nav_categories": Category.query.order_by(Category.nama).all()}
+        except Exception:
+            return {"nav_categories": []}
 
     # Import routes
     from app.routes.main    import main_bp
