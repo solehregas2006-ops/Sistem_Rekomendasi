@@ -5,7 +5,7 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_wtf.csrf import CSRFProtect, generate_csrf
-from config import config_map
+from config import config_map, validate_production_config
 
 db = SQLAlchemy()
 login_manager = LoginManager()
@@ -19,6 +19,8 @@ def create_app(config_name: str = "default") -> Flask:
     app = Flask(__name__, template_folder="templates", static_folder="static")
     cfg = config_map.get(config_name, config_map["default"])
     app.config.from_object(cfg)
+    if config_name == "production":
+        validate_production_config(app.config)
 
     db.init_app(app)
     login_manager.init_app(app)

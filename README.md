@@ -102,9 +102,7 @@ CREATE DATABASE jelajah_jatim CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 python database/init_db.py
 ```
 
-Script ini membuat semua tabel, mengisi kategori awal, membuat akun admin, dan mengimpor dataset wisata.
-
-**Akun admin default:** `admin` / `Admin@123` — **segera ganti password setelah login pertama.**
+Script ini membuat tabel yang belum ada, mengisi kategori awal, dan mengimpor dataset wisata. Skrip tidak menghapus tabel atau membuat akun admin otomatis.
 
 ### 5. Jalankan server
 

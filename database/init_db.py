@@ -1,12 +1,14 @@
 """
 database/init_db.py
 -------------------
-Inisialisasi database MySQL untuk Jelajah Jatim.
+Inisialisasi database MySQL untuk Jelajah Jatim secara aditif.
 
 Cara pakai:
-  python database/init_db.py [--reset]
-  --reset : DROP semua tabel, buat ulang, dan import ulang.
+  python database/init_db.py
+
+Skrip ini tidak menghapus tabel atau membuat akun admin bawaan.
 """
+import argparse
 import sys
 import os
 # Fix Windows console encoding
@@ -26,20 +28,17 @@ os.chdir(ROOT)
 
 from app import create_app, db
 from app.models.destination import Destination, Category
-from app.models.user        import User
-
-RESET = "--reset" in sys.argv
 
 
 def main():
+    # Reject all unsupported options before application or database setup.
+    argparse.ArgumentParser(
+        description="Buat tabel yang belum ada dan siapkan data awal Jelajah Jatim."
+    ).parse_args()
+
     app = create_app("development")
 
     with app.app_context():
-        if RESET:
-            print("⚠️  --reset: menghapus semua tabel...")
-            db.drop_all()
-            print("   Tabel dihapus.")
-
         # Buat tabel
         db.create_all()
         print("[OK] Tabel berhasil dibuat / sudah ada.")
@@ -58,21 +57,6 @@ def main():
                 db.session.add(Category(nama=nama, slug=slug, icon=icon))
         db.session.commit()
         print("[OK] Kategori awal tersedia.")
-
-        # ── Akun admin ────────────────────────────────────────────────────────
-        if not User.query.filter_by(username="admin").first():
-            admin = User(
-                username="admin",
-                email="admin@jelajahjatim.local",
-                nama_lengkap="Administrator",
-                role="admin",
-            )
-            admin.set_password("Admin@123")
-            db.session.add(admin)
-            db.session.commit()
-            print("[OK] Akun admin dibuat. Username: admin | Password: Admin@123")
-        else:
-            print("[INFO] Akun admin sudah ada.")
 
         # ── Import dataset ────────────────────────────────────────────────────
         csv_path = ROOT / "dataset_hasil" / "final" / "wisata_final.csv"
