@@ -33,6 +33,11 @@ backups/
 data wisata akhir.xlsx
 wisata_awal.csv
 dataset_hasil/
+!dataset_hasil/
+dataset_hasil/*
+!dataset_hasil/final/
+dataset_hasil/final/*
+!dataset_hasil/final/wisata_final.csv
 
 # ── OS & editor ──────────────────────────────────────────────────────
 .DS_Store
