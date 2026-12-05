@@ -57,4 +57,32 @@ def create_app(config_name: str = "default") -> Flask:
     app.register_blueprint(admin_bp,        url_prefix="/admin")
     app.register_blueprint(api_bp,          url_prefix="/api")
 
+    # ── Error handlers ────────────────────────────────────────────────────────
+    @app.errorhandler(500)
+    def server_error(e):
+        from flask import render_template as rt
+        return rt("errors/500.html"), 500
+
+    @app.errorhandler(404)
+    def not_found(e):
+        from flask import render_template as rt
+        return rt("errors/404.html"), 404
+
+    @app.errorhandler(Exception)
+    def unhandled_exception(e):
+        """Tangkap semua exception tak tertangani — termasuk crash koneksi DB."""
+        import logging, traceback
+        logging.getLogger(__name__).error(
+            "Unhandled exception: %s\n%s", e, traceback.format_exc()
+        )
+        from flask import render_template as rt
+        try:
+            return rt("errors/500.html"), 500
+        except Exception:
+            return (
+                "<h1>500 — Server sedang dalam pemeliharaan</h1>"
+                "<p>Database belum tersambung. Coba beberapa saat lagi.</p>",
+                500,
+            )
+
     return app

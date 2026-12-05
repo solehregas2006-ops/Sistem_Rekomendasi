@@ -32,6 +32,12 @@ class DevelopmentConfig(Config):
 class ProductionConfig(Config):
     DEBUG = False
     WTF_CSRF_ENABLED = True
+    # Batas koneksi agar Vercel tidak hang saat DB tidak terjangkau
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_timeout": 10,
+        "connect_args": {"connect_timeout": 10},
+    }
 
 config_map = {
     "development": DevelopmentConfig,
